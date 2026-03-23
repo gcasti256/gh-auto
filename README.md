@@ -1,22 +1,40 @@
 # gh-auto
 
+![Build](https://github.com/gcasti256/gh-auto/actions/workflows/ci.yml/badge.svg)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-AI-powered GitHub workflow automation CLI. Uses Claude to generate PR descriptions, auto-label issues, and write release notes.
+AI-powered GitHub workflow automation CLI. Analyzes diffs, commit history, and issue content, then uses Claude to generate polished PR descriptions, auto-label issues from your existing label set, and write categorized release notes -- all from a single command-line tool with `--dry-run` safety built in.
+
+## Demo
+
+<!-- Add screenshot/GIF here -->
+<!-- ![gh-auto demo](docs/demo.gif) -->
+_Demo: paste a terminal recording (e.g. via [asciinema](https://asciinema.org/) or a GIF) into `docs/demo.gif` and uncomment the line above._
 
 ## Features
 
 - **PR Description Generator** -- Analyzes git diffs and commit messages to produce well-structured pull request descriptions.
 - **Issue Auto-Labeler** -- Reads issue content and suggests labels from your repository's existing label set.
 - **Release Notes Generator** -- Collects commits between tags and generates categorized, user-friendly release notes.
+- **Dry-Run Mode** -- Every command supports `--dry-run` to preview output before making changes.
+
+## Tech Stack
+
+| Component | Tech |
+|-----------|------|
+| Language | TypeScript (ES Modules) |
+| Runtime | Node.js >= 18 |
+| CLI | Commander.js |
+| AI | Anthropic Claude (via SDK) |
+| GitHub | Octokit REST client |
 
 ## Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/gh-auto.git
+git clone https://github.com/gcasti256/gh-auto.git
 cd gh-auto
 
 # Install dependencies
@@ -113,4 +131,4 @@ gh-auto/
 
 ## License
 
-MIT
+MIT -- George Castillo
